@@ -72,7 +72,7 @@ jobs:
             asset_name: osu-collect-windows-x64
             ext: .exe
           - target: aarch64-apple-darwin
-            os: macos-14
+            os: macos-15
             asset_name: osu-collect-macos-arm64
             ext: ""
     steps:
@@ -93,7 +93,7 @@ jobs:
           sudo apt-get install -y cmake build-essential zlib1g-dev libssl-dev
 
       - name: Install native deps (macOS)
-        if: matrix.os == 'macos-14'
+        if: matrix.os == 'macos-15'
         run: brew install cmake
 
       - uses: Swatinem/rust-cache@v2
