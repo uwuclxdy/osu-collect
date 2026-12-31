@@ -35,9 +35,11 @@ fn fake_hash(beatmapset_id: u32, diff_idx: usize) -> String {
 }
 
 /// Minimal `Beatmap` struct accepted by `osu-db` serialisation.
+#[expect(
+    clippy::default_trait_access,
+    reason = "the date type belongs to a crate that only osu-db depends on"
+)]
 fn minimal_beatmap(beatmapset_id: u32, beatmap_id: u32, hash: &str) -> Beatmap {
-    use chrono::DateTime;
-    let epoch = DateTime::from_timestamp(0, 0).unwrap();
     Beatmap {
         artist_ascii: None,
         artist_unicode: None,
@@ -52,7 +54,7 @@ fn minimal_beatmap(beatmapset_id: u32, beatmap_id: u32, hash: &str) -> Beatmap {
         hitcircle_count: 0,
         slider_count: 0,
         spinner_count: 0,
-        last_modified: epoch,
+        last_modified: Default::default(),
         approach_rate: 5.0,
         circle_size: 4.0,
         hp_drain: 5.0,
@@ -87,7 +89,7 @@ fn minimal_beatmap(beatmapset_id: u32, beatmap_id: u32, hash: &str) -> Beatmap {
         last_played: None,
         is_osz2: false,
         folder_name: Some(format!("set{beatmapset_id}")),
-        last_online_check: epoch,
+        last_online_check: Default::default(),
         ignore_sounds: false,
         ignore_skin: false,
         disable_storyboard: false,
